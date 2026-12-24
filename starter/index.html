@@ -1,34 +1,156 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Bean &amp; Brew</title>
-    <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
-    <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-    <header id="home">
-        <!-- TODO: Logo, navigation và số lượng trong giỏ -->
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bean Brew</title>
+    <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header id="home" class="site-header">
+      <!-- TODO: Logo, navigation và số lượng trong giỏ -->
+      <a href="#home">
+        <img class="logo" src="assets/images/logo.png" alt="Ảnh Logo" />
+      </a>
+      <nav class="nav-menu" aria-label="Thanh điều hướng">
+        <ul>
+          <li><a href="#home">Trang chủ</a></li>
+          <li><a href="#catalog">Thực đơn</a></li>
+          <li><a href="#contact">Liên hệ</a></li>
+        </ul>
+      </nav>
+      <a href="#cart" class="cart-link" aria-label="Giỏ hàng">
+        <span>Giỏ hàng</span>
+        <span id="cart-count" class="cart-badge">0</span>
+      </a>
     </header>
     <main>
-        <section id="hero">
-            <!-- TODO: Banner, tiêu đề, mô tả, nút liên kết -->
-        </section>
-        <section id="catalog">
-            <!-- TODO: 3 cards theo mockup.png -->
-        </section>
-        <section id="cart">
-            <!-- TODO: Bảng giỏ hàng, tổng tiền và nút thao tác -->
-        </section>
-        <section id="checkout">
-            <!-- TODO: Form thông tin khách hàng -->
-        </section>
+      <section id="hero" class="hero-section">
+        <!-- TODO: Banner, tiêu đề, mô tả, nút liên kết -->
+        <img class="banner" src="assets/images/banner.jpg" alt="Ảnh banner" />
+        <div class="hero-content">
+          <h1>Trải nghiệm hương vị cà phê đích thực</h1>
+          <p>Cà phê nguyên chất, đồ uống đặc sắc và không gian ấm cúng.</p>
+          <a class="hero-btn" href="#catalog">Khám phá thực đơn →</a>
+        </div>
+      </section>
+      <section id="catalog" class="catalog-section">
+        <!-- TODO: 3 cards theo mockup.png -->
+        <div class="catalog-content">
+          <h2 class="catalog-title">Thực đơn nổi bật</h2>
+          <div class="menu-list">
+            <article class="product-card">
+              <img src="./assets/images/item-01.jpg" alt="Cà phê sữa đá" />
+              <h3>Cà phê sữa đá</h3>
+              <p class="product-depscription">
+                Đậm đà, thơm ngon, đúng vị Việt.
+              </p>
+              <p class="product-price">35.000 đ</p>
+              <button type="button">+ Thêm vào giỏ</button>
+            </article>
+            <article class="product-card">
+              <img src="./assets/images/item-02.jpg" alt="Matcha Latte" />
+              <h3>Matcha Latte</h3>
+              <p class="product-depscription">
+                Vị trà xanh thanh mát, béo nhẹ.
+              </p>
+              <p class="product-price">55.000 đ</p>
+              <button type="button">+ Thêm vào giỏ</button>
+            </article>
+            <article class="product-card">
+              <img src="./assets/images/item-03.jpg" alt="Bánh Tiramisu" />
+              <h3>Bánh Tiramisu</h3>
+              <p class="product-depscription">Mềm mịn, hương vị Ý đặc trưng.</p>
+              <p class="product-price">65.000 đ</p>
+              <button type="button">+ Thêm vào giỏ</button>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section id="cart">
+        <!-- TODO: Bảng giỏ hàng, tổng tiền và nút thao tác -->
+        <h2>Giỏ hàng của bạn</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Món</th>
+              <th>Đơn giá</th>
+              <th>Số lượng</th>
+              <th>Thành tiền</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="cart-body"></tbody>
+        </table>
+        <div class="cart-footer">
+          <button type="button" id="clear-cart">Xóa giỏ hàng</button>
+          <p>Tổng tiền: <strong id="cart-total">0 đ</strong></p>
+        </div>
+      </section>
+      <section id="checkout">
+        <!-- TODO: Form thông tin khách hàng -->
+        <h2>Thông tin đặt hàng</h2>
+        <div class="col-md-6">
+          <form>
+            <label class="form-label" for="clientName">Họ và tên *</label
+            ><input
+              id="clientName"
+              name="clientName"
+              type="text"
+              class="form-control"
+              placeholder="Nhập họ và tên"
+              required
+            />
+            <label class="form-label" for="clientEmail">Email *</label
+            ><input
+              id="clientEmail"
+              name="clientEmail"
+              type="email"
+              class="form-control"
+              placeholder="name@example.com"
+              required
+            />
+            <label class="form-label" for="clientPhoneNumber"
+              >Số điện thoại *</label
+            ><input
+              id="clientPhoneNumber"
+              name="clientPhoneNumber"
+              type="text"
+              class="form-control"
+              placeholder="Nhập 10 chữ số"
+              required
+            />
+            <button type="submit">Đặt hàng</button>
+          </form>
+        </div>
+      </section>
     </main>
-    <footer id="contact">
-        <!-- TODO: Thương hiệu, liên hệ, CSE122 -->
+    <footer id="contact" class="site-footer">
+      <!-- TODO: Thương hiệu, liên hệ, CSE122 -->
+      <div class="footer-top">
+        <div>
+          <h3>Bean &amp; Brew</h3>
+          <p>Cà phê nguyên chất, đồ uống đặc sắc và không gian ấm cúng.</p>
+        </div>
+
+        <div>
+          <h3>Liên kết nhanh</h3>
+          <a href="#home">Trang chủ</a> · <a href="#catalog">Thực đơn</a> ·
+          <a href="#contact">Liên hệ</a>
+        </div>
+
+        <div>
+          <h3>Thông tin liên hệ</h3>
+          <p>Hà Nội, Việt Nam</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Bean & Brew · CSE122 – Đại học Thủy Lợi</p>
+      </div>
     </footer>
     <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
     <script src="js/app.js"></script>
-</body>
+  </body>
 </html>
